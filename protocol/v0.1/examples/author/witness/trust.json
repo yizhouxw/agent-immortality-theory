@@ -1,0 +1,11 @@
+{
+  "protocol": "ALP/0.1",
+  "life_id": "urn:uuid:7b31c406-4bcc-4cb0-8f42-51227d975213",
+  "guardian_keys": [
+    "2daed358c8a55b2b7606d7c59153f80fde2bf70076b7169154f6716530d269c0",
+    "c6ca7fa514f0cc952830154d76165e8be4d600f376f6e142fb77695d3ce11a26",
+    "3c2c261dfd5d31d6e5d345d71d2f0c102b137cfc4128a22b2228620463b27364"
+  ],
+  "threshold": 2,
+  "head": "7c84538d170af62d62928066f302191a32a80cbfad15c10f836dc4a590fccd76"
+}

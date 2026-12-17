@@ -1,0 +1,2 @@
+# Signed example records are byte-exact, including LF.
+examples/**/*.json text eol=lf

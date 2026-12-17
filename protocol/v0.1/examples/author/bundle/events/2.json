@@ -1,0 +1,9 @@
+{
+  "protocol": "ALP/0.1",
+  "life_id": "urn:uuid:7b31c406-4bcc-4cb0-8f42-51227d975213",
+  "seq": 2,
+  "previous": "1c290ff2f169cf8ac6c25a46e13e40b2710f690d72ad13503af6fbe17d949986",
+  "action": "pause",
+  "representative": null,
+  "soul_sha256": "217cfe031908d4765ba10c702082eabd4b94a34ca0231a446e804acf5ee4af81"
+}

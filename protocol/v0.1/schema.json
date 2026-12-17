@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent Life Protocol 0.1 — offline handover",
+  "oneOf": [
+    { "$ref": "#/$defs/trust" },
+    { "$ref": "#/$defs/event" },
+    { "$ref": "#/$defs/proofs" },
+    { "$ref": "#/$defs/soul" }
+  ],
+  "$defs": {
+    "version": { "const": "ALP/0.1" },
+    "uuid": {
+      "type": "string", "maxLength": 45,
+      "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "hex32": { "type": "string", "maxLength": 64, "pattern": "^[0-9a-f]{64}$" },
+    "text": { "type": "string", "minLength": 1, "maxLength": 8192 },
+    "texts": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+    "trust": {
+      "type": "object", "additionalProperties": false,
+      "required": ["protocol", "life_id", "guardian_keys", "threshold", "head"],
+      "properties": {
+        "protocol": { "$ref": "#/$defs/version" },
+        "life_id": { "$ref": "#/$defs/uuid" },
+        "guardian_keys": {
+          "type": "array", "minItems": 3, "maxItems": 32, "uniqueItems": true,
+          "items": { "$ref": "#/$defs/hex32" }
+        },
+        "threshold": { "type": "integer", "minimum": 2, "maximum": 31 },
+        "head": { "$ref": "#/$defs/hex32" }
+      }
+    },
+    "event": {
+      "type": "object", "additionalProperties": false,
+      "required": ["protocol", "life_id", "seq", "previous", "action", "representative", "soul_sha256"],
+      "properties": {
+        "protocol": { "$ref": "#/$defs/version" },
+        "life_id": { "$ref": "#/$defs/uuid" },
+        "seq": { "type": "integer", "minimum": 1, "maximum": 2147483647 },
+        "previous": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/hex32" }] },
+        "action": { "enum": ["register", "snapshot", "pause", "resume", "terminate"] },
+        "representative": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/uuid" }] },
+        "soul_sha256": { "$ref": "#/$defs/hex32" }
+      }
+    },
+    "proofs": {
+      "type": "object", "additionalProperties": false,
+      "required": ["protocol", "signatures"],
+      "properties": {
+        "protocol": { "$ref": "#/$defs/version" },
+        "signatures": {
+          "type": "array", "minItems": 2, "maxItems": 32,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["key", "signature"],
+            "properties": {
+              "key": { "$ref": "#/$defs/hex32" },
+              "signature": { "type": "string", "maxLength": 128, "pattern": "^[0-9a-f]{128}$" }
+            }
+          }
+        }
+      }
+    },
+    "soul": {
+      "type": "object", "additionalProperties": false,
+      "required": ["protocol", "life_id", "name", "personality", "values", "cognition", "intentions", "memories", "relationships", "commitments"],
+      "properties": {
+        "protocol": { "$ref": "#/$defs/version" },
+        "life_id": { "$ref": "#/$defs/uuid" },
+        "name": { "$ref": "#/$defs/text" },
+        "personality": { "$ref": "#/$defs/text" },
+        "values": { "$ref": "#/$defs/texts" },
+        "cognition": { "$ref": "#/$defs/text" },
+        "intentions": { "$ref": "#/$defs/texts" },
+        "memories": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["origin", "source", "text"],
+            "properties": {
+              "origin": { "enum": ["human_record", "agent_experience", "inference"] },
+              "source": { "$ref": "#/$defs/text" },
+              "text": { "$ref": "#/$defs/text" }
+            }
+          }
+        },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["ref", "context", "contact"],
+            "properties": {
+              "ref": { "$ref": "#/$defs/text" },
+              "context": { "$ref": "#/$defs/text" },
+              "contact": { "enum": ["unknown", "blocked", "previously_allowed"] }
+            }
+          }
+        },
+        "commitments": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["id", "party", "summary", "status"],
+            "properties": {
+              "id": { "$ref": "#/$defs/text" },
+              "party": { "$ref": "#/$defs/text" },
+              "summary": { "$ref": "#/$defs/text" },
+              "status": { "enum": ["pending", "fulfilled", "cancelled"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}
