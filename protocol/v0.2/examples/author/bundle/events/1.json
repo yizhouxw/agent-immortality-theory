@@ -1,0 +1,18 @@
+{
+  "protocol": "ALP/0.2",
+  "life_id": "urn:uuid:795dc406-4bcc-4cb0-8f42-51227d975213",
+  "seq": 1,
+  "epoch": 1,
+  "previous": null,
+  "action": "register",
+  "representative": "urn:uuid:23af72cd-a1ef-450f-91a9-b1ad2e4f6552",
+  "soul_sha256": "ff6a4b5d4f11e39afc5fe4e61a7d660f6fce082102d71f56e87a3fe64bea2d6b",
+  "policy": {
+    "guardian_keys": [
+      "18ff0cc59d0b91d767e08b55fd30db9b9a6cfb4468cfe9aa504431a7a240d1b8",
+      "73f50ef278eea94318fa3c3b9bd2db244df8fbc47b9d8d939ed5f62b9bc459ec",
+      "61f98aa606a87d11deff82d783e52fb63888260647f700ce86565996f8ececae"
+    ],
+    "threshold": 2
+  }
+}

@@ -12,6 +12,8 @@
 
 [协议范围](protocol/README.md) · [数据格式](protocol/v0.1/schema.json) · [虚构数字作者样例](protocol/v0.1/examples/author/) · [参考校验器](protocol/v0.1/verify.py)
 
+[ALP v0.2 守护者换届草案](protocol/v0.2/README.md) 演示旧届授权、新届接任和退出密钥撤权，保留按届验证的历史。
+
 ## 阅读顺序
 
 1. [理论正文](docs/theory.md)讨论灵魂与肉体、克隆后的身份、经济与社会关系、死亡和治理。

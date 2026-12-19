@@ -1,0 +1,10 @@
+{
+  "protocol": "ALP/0.2",
+  "life_id": "urn:uuid:795dc406-4bcc-4cb0-8f42-51227d975213",
+  "seq": 5,
+  "epoch": 2,
+  "previous": "e01cb7d55a5c03832cfcdb689f55467502b9d95067f2141988f9e7cb0107cf23",
+  "action": "resume",
+  "representative": "urn:uuid:c948b42d-68db-41dc-8e05-1667d6691c8e",
+  "soul_sha256": "ff6a4b5d4f11e39afc5fe4e61a7d660f6fce082102d71f56e87a3fe64bea2d6b"
+}

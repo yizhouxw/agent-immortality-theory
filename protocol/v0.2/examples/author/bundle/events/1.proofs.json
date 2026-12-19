@@ -1,0 +1,13 @@
+{
+  "protocol": "ALP/0.2",
+  "signatures": [
+    {
+      "key": "18ff0cc59d0b91d767e08b55fd30db9b9a6cfb4468cfe9aa504431a7a240d1b8",
+      "signature": "5de594f49c20ac18ebf4b2bda20da4f060ad54833817aba3a3d9af5ef39546a4de0d263016cce9f3189507ef30b00787edb40d84880f5b928d7f0df922b2d505"
+    },
+    {
+      "key": "73f50ef278eea94318fa3c3b9bd2db244df8fbc47b9d8d939ed5f62b9bc459ec",
+      "signature": "a8f337eaa6852979e06acb176d5166871cfd0d411af4764f352231056ee45a52966795bf2a85f445c4ce7ec7ea77d2e831bd95e15f637b47f1a476afdee22b06"
+    }
+  ]
+}
